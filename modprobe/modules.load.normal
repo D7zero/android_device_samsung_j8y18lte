@@ -1,0 +1,4 @@
+wcn36xx.ko
+snd-soc-tfa989x.ko
+qcom-camss.ko
+venus-core.ko

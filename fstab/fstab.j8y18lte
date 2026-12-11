@@ -1,0 +1,29 @@
+# Galaxy J8 (j8y18lte) - Mainline Linux 6.19.5 fstab (Android 17)
+# Boot / Recovery / Misc
+/dev/block/by-name/boot      /boot      emmc defaults defaults
+/dev/block/by-name/recovery  /recovery  emmc defaults defaults
+/dev/block/by-name/misc      /misc      emmc defaults defaults
+
+# TODO: Verify J8 GPT for /metadata (required for Android 11+; e.g., cache/omr/hidden)
+# /dev/block/by-name/<TBD>   /metadata  ext4 nodev,noatime,nosuid,discard,data=journal,commit=1 check,formattable,first_stage_mount,metadata_csum
+
+# System & Vendor (A-only, non-dynamic)
+/dev/block/by-name/system    /system    erofs noatime,ro first_stage_mount
+/dev/block/by-name/system    /system    ext4  noatime,ro first_stage_mount
+/dev/block/by-name/vendor    /vendor    ext4  noatime,ro first_stage_mount
+
+# Firmware / DSP / Persist / EFS
+/dev/block/by-name/apnhlos   /vendor/firmware_mnt    vfat ro,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait
+/dev/block/by-name/modem     /vendor/firmware-modem  vfat ro,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait
+/dev/block/by-name/dsp       /vendor/dsp             ext4 ro,nosuid,nodev,barrier=1 wait
+/dev/block/by-name/persist   /mnt/vendor/persist     ext4 nosuid,nodev,noatime,ro defaults
+/dev/block/by-name/efs       /mnt/vendor/efs         ext4 nosuid,nodev,noatime,ro defaults
+
+# Userdata & Cache
+/dev/block/by-name/cache     /cache     ext4 nodev,noatime,nosuid,discard check,formattable
+/dev/block/by-name/userdata  /data      ext4 nodev,noatime,nosuid,discard latemount,check,quota,formattable
+
+# External Storage & ZRAM (Mainline sysfs paths)
+/devices/platform/soc@0/7864900.mmc/mmc_host/mmc* auto auto defaults voldmanaged=sdcard:auto,encryptable=userdata,noemulatedsd
+/devices/platform/soc@0/7000000.usb/*/usb*        auto auto defaults voldmanaged=usb:auto,noemulatedsd
+/dev/block/zram0 none swap defaults zramsize=50%

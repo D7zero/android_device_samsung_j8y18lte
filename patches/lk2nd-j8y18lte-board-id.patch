@@ -1,0 +1,17 @@
+diff --git a/lk2nd/device/dts/msm8953/sdm450-samsung-r04.dts b/lk2nd/device/dts/msm8953/sdm450-samsung-r04.dts
+index fdeff4c..23e1f97 100644
+--- a/lk2nd/device/dts/msm8953/sdm450-samsung-r04.dts
++++ b/lk2nd/device/dts/msm8953/sdm450-samsung-r04.dts
+@@ -7,7 +7,11 @@
+ 
+ / {
+ 	qcom,msm-id = <QCOM_ID_SDM450 0>;
+-	qcom,board-id = <QCOM_BOARD_ID_MTP 4>;
++	qcom,board-id = <QCOM_BOARD_ID_MTP 0>,
++			<QCOM_BOARD_ID_MTP 1>,
++			<QCOM_BOARD_ID_MTP 2>,
++			<QCOM_BOARD_ID_MTP 3>,
++			<QCOM_BOARD_ID_MTP 4>;
+ 
+ 	/* bootloader refuses the dtb if it cannot delete some nodes. */
+ 	soc {
