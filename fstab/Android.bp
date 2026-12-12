@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "fstab.j8y18lte",
+    src: "fstab.j8y18lte",
+    vendor: true,
+    ramdisk_available: true,
+}

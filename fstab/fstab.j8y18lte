@@ -1,4 +1,5 @@
-# Galaxy J8 (j8y18lte) - Mainline Linux 6.19.5 fstab (Android 17)
+# Galaxy J8 (j8y18lte) - Mainline Linux 6.19.5 fstab (LineageOS 24.0 / Android 17)
+
 # Boot / Recovery / Misc
 /dev/block/by-name/boot      /boot      emmc defaults defaults
 /dev/block/by-name/recovery  /recovery  emmc defaults defaults
@@ -13,15 +14,17 @@
 /dev/block/by-name/vendor    /vendor    ext4  noatime,ro first_stage_mount
 
 # Firmware / DSP / Persist / EFS
-/dev/block/by-name/apnhlos   /vendor/firmware_mnt    vfat ro,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait
-/dev/block/by-name/modem     /vendor/firmware-modem  vfat ro,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait
-/dev/block/by-name/dsp       /vendor/dsp             ext4 ro,nosuid,nodev,barrier=1 wait
+/dev/block/by-name/apnhlos   /vendor/firmware_mnt    vfat ro,context=u:object_r:firmware_mnt_file:s0,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337 defaults
+/dev/block/by-name/modem     /vendor/firmware-modem  vfat ro,context=u:object_r:firmware_mnt_file:s0,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337 defaults
+/dev/block/by-name/dsp       /vendor/dsp             ext4 ro,nosuid,nodev,barrier=1 defaults
 /dev/block/by-name/persist   /mnt/vendor/persist     ext4 nosuid,nodev,noatime,ro defaults
 /dev/block/by-name/efs       /mnt/vendor/efs         ext4 nosuid,nodev,noatime,ro defaults
 
 # Userdata & Cache
 /dev/block/by-name/cache     /cache     ext4 nodev,noatime,nosuid,discard check,formattable
+/dev/block/by-name/cache     /cache     f2fs nodev,noatime,nosuid,discard check,formattable
 /dev/block/by-name/userdata  /data      ext4 nodev,noatime,nosuid,discard latemount,check,quota,formattable
+/dev/block/by-name/userdata  /data      f2fs nodev,noatime,nosuid,discard,reserve_root=32768 latemount,check,quota,formattable
 
 # External Storage & ZRAM (Mainline sysfs paths)
 /devices/platform/soc@0/7864900.mmc/mmc_host/mmc* auto auto defaults voldmanaged=sdcard:auto,encryptable=userdata,noemulatedsd
