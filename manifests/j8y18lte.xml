@@ -7,4 +7,5 @@
 
   <project name="LineageOS/android_device_mainline_qcom-common" path="device/mainline/qcom-common" revision="lineage-24.0" />
   <project name="LineageOS/android_device_mainline_common" path="device/mainline/common" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_lk2nd" path="external/lk2nd" revision="lineage-24.0" />
 </manifest>
