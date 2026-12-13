@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="d7zero" fetch="https://github.com/D7zero/" />
+
+  <project name="android_device_samsung_j8y18lte" path="device/samsung/j8y18lte" remote="d7zero" revision="lineage-24.0" />
+  <project name="android_kernel_samsung_msm8953" path="kernel/mainline/msm8953-mainline" remote="d7zero" revision="6.19.5/main" />
+
+  <project name="LineageOS/android_device_mainline_qcom-common" path="device/mainline/qcom-common" revision="lineage-24.0" />
+  <project name="LineageOS/android_device_mainline_common" path="device/mainline/common" revision="lineage-24.0" />
+</manifest>

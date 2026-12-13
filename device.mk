@@ -16,6 +16,10 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 PRODUCT_ODM_PROPERTIES += \
     bluetooth.device.class_of_device=90,2,12
 
+# Camera
+PRODUCT_PACKAGES += \
+    libcamera_camera_hal.yaml
+
 # Disable suspend until verified on device
 TARGET_SUPPORTS_SUSPEND ?= false
 
@@ -30,8 +34,10 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 PRODUCT_PACKAGES += \
     fstab.j8y18lte \
+    fstab.j8y18lte.ramdisk \
     init.j8y18lte.rc \
     ueventd.j8y18lte.rc \
+    use_memfd.rc \
     modules.load.normal \
     zram.rc
 
