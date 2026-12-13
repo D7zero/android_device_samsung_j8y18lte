@@ -5,8 +5,8 @@
 /dev/block/by-name/recovery  /recovery  emmc defaults defaults
 /dev/block/by-name/misc      /misc      emmc defaults defaults
 
-# TODO: Verify J8 GPT for /metadata (required for Android 11+; e.g., cache/omr/hidden)
-# /dev/block/by-name/<TBD>   /metadata  ext4 nodev,noatime,nosuid,discard,data=journal,commit=1 check,formattable,first_stage_mount,metadata_csum
+# Metadata (repurposes 16 MiB omr / mmcblk0p45 partition, unused by LineageOS)
+/dev/block/by-name/omr       /metadata  ext4 nodev,noatime,nosuid,discard,data=journal,commit=1 check,formattable,first_stage_mount,metadata_csum
 
 # System & Vendor (A-only, non-dynamic)
 /dev/block/by-name/system    /system    erofs noatime,ro first_stage_mount
