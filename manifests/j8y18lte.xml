@@ -2,10 +2,25 @@
 <manifest>
   <remote name="d7zero" fetch="https://github.com/D7zero/" />
 
+  <!-- J8 device tree & mainline kernel -->
   <project name="android_device_samsung_j8y18lte" path="device/samsung/j8y18lte" remote="d7zero" revision="lineage-24.0" />
   <project name="android_kernel_samsung_msm8953" path="kernel/mainline/msm8953-mainline" remote="d7zero" revision="6.19.5/main" />
 
+  <!-- Mainline common & qcom-common -->
   <project name="LineageOS/android_device_mainline_qcom-common" path="device/mainline/qcom-common" revision="lineage-24.0" />
   <project name="LineageOS/android_device_mainline_common" path="device/mainline/common" revision="lineage-24.0" />
   <project name="LineageOS/android_external_lk2nd" path="external/lk2nd" revision="lineage-24.0" />
+
+  <!-- Transitive dependencies from mainline_qcom-common -->
+  <project name="LineageOS/android_external_tinyhal" path="external/tinyhal" revision="lineage-24.0" />
+  <project name="LineageOS/android_hardware_sony_timekeep" path="hardware/sony/timekeep" revision="lineage-24.0" />
+  <project name="LineageOS/android_hardware_mainline_qcom" path="hardware/mainline/qcom" revision="lineage-24.0" />
+
+  <!-- Transitive dependencies from mainline_common -->
+  <project name="LineageOS/android_external_drm_hwcomposer-upstream" path="external/drm_hwcomposer-upstream" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_minigbm-upstream" path="external/minigbm-upstream" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_linux-firmware-mainline" path="external/linux-firmware-mainline" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_mesa" path="external/mesa" revision="lineage-24.0" />
+  <project name="LineageOS/android_hardware_mainline_common" path="hardware/mainline/common" revision="lineage-24.0" />
+  <project name="LineageOS/android_vendor_mainline" path="vendor/mainline" revision="lineage-24.0" />
 </manifest>
