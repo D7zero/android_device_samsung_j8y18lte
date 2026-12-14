@@ -5,7 +5,7 @@
 /dev/block/by-name/recovery  /recovery  emmc defaults defaults
 /dev/block/by-name/misc      /misc      emmc defaults defaults
 
-# Metadata (repurposes 16 MiB omr / mmcblk0p45 partition, unused by LineageOS)
+# Metadata (repurposes 20 MiB omr / mmcblk0p45 partition, unused by LineageOS)
 /dev/block/by-name/omr       /metadata  ext4 nodev,noatime,nosuid,discard,data=journal,commit=1 check,formattable,first_stage_mount,metadata_csum
 
 # System & Vendor (A-only, non-dynamic)
