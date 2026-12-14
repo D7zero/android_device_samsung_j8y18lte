@@ -55,3 +55,12 @@ TARGET_FOLLOWS_LATEST_VINTF_TARGET_LEVEL := true
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(TARGET_DEVICE_PATH)
+
+# Proprietary firmware (extracted from stock SM-J810G vendor.img; optional at sync time)
+_j8_tfa_src := vendor/samsung/j8y18lte/proprietary/vendor/firmware/Tfa9896.cnt
+_j8_tfa_dst := $(TARGET_COPY_OUT_ODM)/firmware/Tfa9896.cnt
+$(eval $(if $(wildcard $(_j8_tfa_src)),PRODUCT_COPY_FILES += $(_j8_tfa_src):$(_j8_tfa_dst),$(warning $(_j8_tfa_src) not found)))
+
+_j8_wlan_src := vendor/samsung/j8y18lte/proprietary/vendor/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
+_j8_wlan_dst := $(TARGET_COPY_OUT_ODM)/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
+$(eval $(if $(wildcard $(_j8_wlan_src)),PRODUCT_COPY_FILES += $(_j8_wlan_src):$(_j8_wlan_dst),$(warning $(_j8_wlan_src) not found)))
